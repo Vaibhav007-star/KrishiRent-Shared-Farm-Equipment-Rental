@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:05,043
+Small farmers often cannot afford tractors or harvesters, while nearby machinery sits idle.
+
+2
+00:00:05,043 --> 00:00:10,086
+Informal rentals suffer from sudden cancellations, high deposits, and damage or weather disputes.
+
+3
+00:00:10,086 --> 00:00:14,741
+We designed KrishiRent to turn this vague problem into clear, testable requirements.
+
+4
+00:00:14,741 --> 00:00:18,780
+Through collaborative interviews, we identified six key stakeholders:
+
+5
+00:00:18,780 --> 00:00:25,344
+Farmers, Equipment Owners, Village Co-op Admins, Maintenance Technicians, plus UPI & Weather APIs.
+
+6
+00:00:25,344 --> 00:00:31,895
+Our UML model defines six core use cases: searching nearby equipment and Co-op KYC governance,
+
+7
+00:00:31,895 --> 00:00:35,388
+atomic slot booking, OTP and photo handover inspection,
+
+8
+00:00:35,388 --> 00:00:40,629
+UPI micro-deposit settlement with Weather-API rain grace, and instant breakdown billing freeze.
+
+9
+00:00:40,629 --> 00:00:47,320
+We resolved four major conflicts using QFD, replacing heavy deposits with a Rs. 200 micro-deposit and photo checklists,
+
+10
+00:00:47,320 --> 00:00:54,011
+and validated all 12 functional and 7 non-functional requirements in our IEEE SRS using a full Traceability Matrix.
