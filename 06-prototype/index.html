@@ -3,34 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KrishiRent – Interactive Prototype (CIA-II Demo)</title>
+  <title>KrishiRent – Live Interactive Demo (CIA-II)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="logo">🚜 KrishiRent</span>
-      <span class="tag" data-i18n="tagline">Shared Farm Equipment & Tractor Rental</span>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-badge">🚜</div>
+        <div>
+          <div class="logo-title">KrishiRent <span class="ver-pill">LIVE DEMO</span></div>
+          <div class="logo-sub" data-i18n="tagline">Shared Farm Equipment &amp; Tractor Rental Platform</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="langToggle" class="btn-chip" title="Switch English / Hindi">🌐 EN / हिंदी</button>
+        <button id="liteToggle" class="btn-chip" title="Toggle Low-Bandwidth Lite View (FR-02)">📶 Lite View: OFF</button>
+      </div>
     </div>
-    <div class="controls">
-      <button id="langToggle" class="btn-outline" title="Switch English / Hindi">🌐 EN / हिं</button>
-      <button id="liteToggle" class="btn-outline" title="Toggle Low-Bandwidth Lite View">📶 Lite View: OFF</button>
-      <select id="roleSelect" class="role-select" aria-label="Switch Stakeholder Role">
-        <option value="farmer">👨‍🌾 Farmer (Ramesh)</option>
-        <option value="owner">🚜 Equipment Owner (Suresh CHC)</option>
-        <option value="admin">🏛️ Village Co-op Admin</option>
-        <option value="tech">🔧 Technician (Mohan)</option>
-      </select>
-    </div>
+
+    <nav class="role-tabs" aria-label="Stakeholder Views">
+      <button class="role-tab active" data-role="farmer">👨‍🌾 <span data-i18n="tabFarmer">Farmer (Ramesh)</span></button>
+      <button class="role-tab" data-role="owner">🚜 <span data-i18n="tabOwner">Owner / CHC (Suresh)</span> <span id="badge-owner" class="tab-badge hidden">0</span></button>
+      <button class="role-tab" data-role="admin">🏛️ <span data-i18n="tabAdmin">Village Co-op Admin</span> <span id="badge-admin" class="tab-badge hidden">0</span></button>
+      <button class="role-tab" data-role="tech">🔧 <span data-i18n="tabTech">Technician (Mohan)</span> <span id="badge-tech" class="tab-badge hidden">0</span></button>
+    </nav>
   </header>
 
-  <div id="smsBanner" class="sms-banner hidden"></div>
+  <section class="hero-strip">
+    <div class="hero-inner">
+      <div class="stat-pill"><span class="stat-lbl">Available Fleet</span><strong id="statFleet">3 / 3</strong></div>
+      <div class="stat-pill"><span class="stat-lbl">Micro-Deposit (NEG-01)</span><strong>₹200 Flat</strong></div>
+      <div class="stat-pill"><span class="stat-lbl">Price Cap (FR-11)</span><strong>±15% Band</strong></div>
+      <div class="stat-pill"><span class="stat-lbl">Rain Grace (FR-09)</span><strong>4 Hrs Free</strong></div>
+      <div class="stat-pill"><span class="stat-lbl">Total Bookings</span><strong id="statBookings">1</strong></div>
+    </div>
+  </section>
+
+  <div id="toastContainer" class="toast-container"></div>
 
   <main class="container">
     <!-- FARMER VIEW -->
     <section id="view-farmer" class="role-view">
       <div class="panel">
-        <h2 data-i18n="searchTitle">UC-01: Search & Filter Nearby Equipment</h2>
+        <div class="panel-head">
+          <h2 data-i18n="searchTitle">UC-01: Search &amp; Filter Nearby Equipment</h2>
+          <span class="srs-tag">FR-01 • FR-02 • FR-04</span>
+        </div>
         <div class="filters">
           <input type="text" id="searchQuery" placeholder="Search tractor, rotavator, harvester..." />
           <select id="radiusFilter">
@@ -39,7 +59,7 @@
             <option value="20">Within 20 km</option>
           </select>
           <select id="taskFilter">
-            <option value="ALL">All Tasks</option>
+            <option value="ALL">All Crop Tasks</option>
             <option value="Tillage">Tillage / Rotavator</option>
             <option value="Sowing">Sowing / Seed Drill</option>
             <option value="Harvesting">Harvesting</option>
@@ -49,7 +69,10 @@
       </div>
 
       <div class="panel">
-        <h2 data-i18n="myBookingsTitle">My Bookings (UC-03, UC-05, UC-06)</h2>
+        <div class="panel-head">
+          <h2 data-i18n="myBookingsTitle">My Bookings &amp; Active Rentals</h2>
+          <span class="srs-tag">UC-03 • UC-05 • UC-06</span>
+        </div>
         <div id="farmerBookings" class="list"></div>
       </div>
     </section>
@@ -57,33 +80,58 @@
     <!-- OWNER VIEW -->
     <section id="view-owner" class="role-view hidden">
       <div class="panel">
-        <h2>UC-03 & UC-04: Owner Booking Approvals & OTP Handover/Return</h2>
-        <p class="hint">Co-op Seasonal Price Band Enforced: <strong>±15%</strong> around base rate. Payout released within <strong>24 hours</strong> of clean return.</p>
+        <div class="panel-head">
+          <h2>UC-03 &amp; UC-04: Owner Approvals, OTP Handover &amp; Return Inspection</h2>
+          <span class="srs-tag">FR-05 • FR-06 • FR-07</span>
+        </div>
+        <p class="hint">Owners must approve within <strong>2 hours</strong> (FR-05). Handover requires <strong>2 photos, hour-meter, fuel level &amp; Farmer OTP</strong> (FR-06).</p>
         <div id="ownerBookings" class="list"></div>
       </div>
     </section>
 
     <!-- ADMIN VIEW -->
     <section id="view-admin" class="role-view hidden">
-      <div class="panel">
-        <h2>UC-02: Village Co-op Admin – KYC & Price-Band Governance</h2>
-        <div class="two-col">
-          <div>
-            <h3>Pending KYC Verification Queue</h3>
-            <div id="kycQueue" class="list"></div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>UC-02: KYC Verification Queue</h2>
+            <span class="srs-tag">FR-03</span>
           </div>
-          <div>
-            <h3>Seasonal Price-Band Cap (±15%)</h3>
-            <div class="card">
-              <p><strong>Tractor + Rotavator Base Rate:</strong> ₹550/hr</p>
-              <p><strong>Allowed Band:</strong> ₹468 – ₹633 / hr</p>
-              <label>Test Listing Rate (₹/hr):
-                <input type="number" id="testRate" value="600" style="width:100px; margin-left:6px;" />
-              </label>
-              <button id="checkBandBtn" class="btn-primary" style="margin-top:8px;">Validate Price Band (FR-11)</button>
-              <p id="bandResult" class="hint" style="margin-top:6px;"></p>
+          <div id="kycQueue" class="list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Seasonal Price-Band Cap (±15%)</h2>
+            <span class="srs-tag">FR-11 • NEG-04</span>
+          </div>
+          <div class="card inner-card">
+            <p><strong>Tractor + Rotavator Base Rate:</strong> ₹550 / hr</p>
+            <p class="hint">Co-op Approved Band: <strong>₹468 – ₹633 / hr</strong></p>
+            <div class="inline-form">
+              <input type="number" id="testRate" value="600" />
+              <button id="checkBandBtn" class="btn-primary">Validate Rate</button>
             </div>
+            <p id="bandResult" class="result-box hidden"></p>
           </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Damage Dispute Resolution</h2>
+            <span class="srs-tag">FR-07</span>
+          </div>
+          <div id="disputeQueue" class="list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Utilization &amp; Revenue Report</h2>
+            <span class="srs-tag">FR-12</span>
+          </div>
+          <div id="adminReport" class="report-grid"></div>
         </div>
       </div>
     </section>
@@ -91,14 +139,37 @@
     <!-- TECHNICIAN VIEW -->
     <section id="view-tech" class="role-view hidden">
       <div class="panel">
-        <h2>UC-06: Maintenance Technician – Breakdown Dispatch Queue</h2>
+        <div class="panel-head">
+          <h2>UC-06: Maintenance Technician – Breakdown Dispatch Queue</h2>
+          <span class="srs-tag">FR-10</span>
+        </div>
         <div id="techTickets" class="list"></div>
       </div>
     </section>
+
+    <!-- LIVE SYSTEM AUDIT LOG (NFR-07) -->
+    <section class="panel audit-panel">
+      <div class="panel-head">
+        <h2>📜 Live SMS &amp; Immutable Audit Trail</h2>
+        <span class="srs-tag">NFR-03 • NFR-07</span>
+      </div>
+      <div id="auditLog" class="audit-log"></div>
+    </section>
   </main>
 
+  <!-- MODAL FOR BOOKING / HANDOVER / BREAKDOWN -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Action</h3>
+        <button id="modalClose" class="modal-x">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
   <footer class="footer">
-    <span>KrishiRent Interactive Prototype • BDA402-6N Software Engineering & Testing • CHRIST University Delhi NCR</span>
+    <span>KrishiRent Interactive Prototype • BDA402-6N Software Engineering &amp; Testing • CHRIST (Deemed to be University), Delhi NCR</span>
   </footer>
 
   <script src="app.js"></script>
