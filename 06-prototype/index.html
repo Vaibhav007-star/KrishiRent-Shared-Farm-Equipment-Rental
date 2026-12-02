@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiRent – Interactive Prototype (CIA-II Demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🚜 KrishiRent</span>
+      <span class="tag" data-i18n="tagline">Shared Farm Equipment & Tractor Rental</span>
+    </div>
+    <div class="controls">
+      <button id="langToggle" class="btn-outline" title="Switch English / Hindi">🌐 EN / हिं</button>
+      <button id="liteToggle" class="btn-outline" title="Toggle Low-Bandwidth Lite View">📶 Lite View: OFF</button>
+      <select id="roleSelect" class="role-select" aria-label="Switch Stakeholder Role">
+        <option value="farmer">👨‍🌾 Farmer (Ramesh)</option>
+        <option value="owner">🚜 Equipment Owner (Suresh CHC)</option>
+        <option value="admin">🏛️ Village Co-op Admin</option>
+        <option value="tech">🔧 Technician (Mohan)</option>
+      </select>
+    </div>
+  </header>
+
+  <div id="smsBanner" class="sms-banner hidden"></div>
+
+  <main class="container">
+    <!-- FARMER VIEW -->
+    <section id="view-farmer" class="role-view">
+      <div class="panel">
+        <h2 data-i18n="searchTitle">UC-01: Search & Filter Nearby Equipment</h2>
+        <div class="filters">
+          <input type="text" id="searchQuery" placeholder="Search tractor, rotavator, harvester..." />
+          <select id="radiusFilter">
+            <option value="5">Within 5 km</option>
+            <option value="10" selected>Within 10 km</option>
+            <option value="20">Within 20 km</option>
+          </select>
+          <select id="taskFilter">
+            <option value="ALL">All Tasks</option>
+            <option value="Tillage">Tillage / Rotavator</option>
+            <option value="Sowing">Sowing / Seed Drill</option>
+            <option value="Harvesting">Harvesting</option>
+          </select>
+        </div>
+        <div id="equipmentGrid" class="grid"></div>
+      </div>
+
+      <div class="panel">
+        <h2 data-i18n="myBookingsTitle">My Bookings (UC-03, UC-05, UC-06)</h2>
+        <div id="farmerBookings" class="list"></div>
+      </div>
+    </section>
+
+    <!-- OWNER VIEW -->
+    <section id="view-owner" class="role-view hidden">
+      <div class="panel">
+        <h2>UC-03 & UC-04: Owner Booking Approvals & OTP Handover/Return</h2>
+        <p class="hint">Co-op Seasonal Price Band Enforced: <strong>±15%</strong> around base rate. Payout released within <strong>24 hours</strong> of clean return.</p>
+        <div id="ownerBookings" class="list"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" class="role-view hidden">
+      <div class="panel">
+        <h2>UC-02: Village Co-op Admin – KYC & Price-Band Governance</h2>
+        <div class="two-col">
+          <div>
+            <h3>Pending KYC Verification Queue</h3>
+            <div id="kycQueue" class="list"></div>
+          </div>
+          <div>
+            <h3>Seasonal Price-Band Cap (±15%)</h3>
+            <div class="card">
+              <p><strong>Tractor + Rotavator Base Rate:</strong> ₹550/hr</p>
+              <p><strong>Allowed Band:</strong> ₹468 – ₹633 / hr</p>
+              <label>Test Listing Rate (₹/hr):
+                <input type="number" id="testRate" value="600" style="width:100px; margin-left:6px;" />
+              </label>
+              <button id="checkBandBtn" class="btn-primary" style="margin-top:8px;">Validate Price Band (FR-11)</button>
+              <p id="bandResult" class="hint" style="margin-top:6px;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICIAN VIEW -->
+    <section id="view-tech" class="role-view hidden">
+      <div class="panel">
+        <h2>UC-06: Maintenance Technician – Breakdown Dispatch Queue</h2>
+        <div id="techTickets" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>KrishiRent Interactive Prototype • BDA402-6N Software Engineering & Testing • CHRIST University Delhi NCR</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
