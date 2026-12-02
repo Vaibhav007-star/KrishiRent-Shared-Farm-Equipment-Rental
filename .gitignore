@@ -1,0 +1,12 @@
+# OS & Temp files
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+*.bak
+
+# Python / Build artifacts
+__pycache__/
+*.pyc
+venv/
+.venv/
