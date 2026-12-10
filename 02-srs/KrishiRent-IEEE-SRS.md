@@ -10,9 +10,7 @@
 - **Faculty:** Dr. Kuljeet Singh
 - **Prepared By:**
   - Kunal (24215215)
-  - Samarth Chaudhary (24215221)
   - Vaibhav (24215227)
-  - Divyansh (24215229)
 
 ---
 
