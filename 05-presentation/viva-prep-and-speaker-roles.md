@@ -10,10 +10,8 @@
 
 | Member | Roll No. | Slides | Topic Owned | Target Time |
 |---|---|---|---|---|
-| **Kunal** | 24215215 | Slides 1–3 | Problem Statement, Groundwork, Stakeholder Identification & Elicitation | ~1.5 min |
-| **Samarth Chaudhary** | 24215221 | Slide 4 | Quality Function Deployment (QFD) & Conflict Negotiation/Resolution | ~1.25 min |
-| **Vaibhav** | 24215227 | Slides 5–6 | UML Use-Case Diagram (`<<include>>`/`<<extend>>`) & Detailed Use-Case Flows | ~1.75 min |
-| **Divyansh** | 24215229 | Slides 7–8 | IEEE SRS (FRs & NFRs), Validation Checklist & Requirements Traceability Matrix | ~1.5 min |
+| **Kunal** | 24215215 | Slides 1–4 | Problem Statement, Groundwork, Stakeholder Elicitation, QFD & Conflict Negotiation | ~3.0 min |
+| **Vaibhav** | 24215227 | Slides 5–8 | UML Use-Case Diagram, Detailed Use-Case Flows, IEEE SRS, Validation & RTM | ~3.0 min |
 
 ---
 
