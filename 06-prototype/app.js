@@ -98,7 +98,7 @@ function render() {
   document.querySelectorAll(".role-tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.role === state.role);
   });
-  ["farmer", "owner", "admin", "tech"].forEach(r => {
+  ["farmer", "owner", "admin", "tech", "video"].forEach(r => {
     document.getElementById("view-" + r).classList.toggle("hidden", state.role !== r);
   });
 
